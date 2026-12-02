@@ -1,26 +1,14 @@
 import type { Metadata } from "next";
-import { Inter, Orbitron, Share_Tech_Mono } from "next/font/google";
+import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const mono = localFont({ src: "./fonts/GeistMonoVF.woff", variable: "--font-mono", weight: "100 900", display: "swap" });
 
-const orbitron = Orbitron({
-  subsets: ["latin"],
-  variable: "--font-orbitron",
-  display: "swap",
-});
-
-const shareTech = Share_Tech_Mono({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-share-tech",
-  display: "swap",
-});
+// Runs before paint: applies the saved/system theme (no flash) and marks JS as available.
+const themeScript = `(function(){try{var d=document.documentElement;d.classList.add('js');var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('dark')}catch(e){}})()`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -31,15 +19,13 @@ export const metadata: Metadata = {
   description: SITE_DESCRIPTION,
   keywords: [
     "Arunendra Tripathi",
+    "AI/ML Engineer",
+    "GenAI Developer",
     "Software Engineer",
-    "Full Stack Developer",
-    "Go Developer",
-    "Golang Backend Engineer",
-    "AI ML Researcher",
-    "Kaggle Bronze Medalist",
+    "Machine Learning",
+    "LLM",
     "IIIT Manipur",
-    "Research Intern",
-    "Reversible Data Hiding",
+    "Kaggle Bronze Medal",
   ],
   authors: [{ name: SITE_NAME, url: SITE_URL }],
   creator: SITE_NAME,
@@ -70,19 +56,20 @@ export const metadata: Metadata = {
     : undefined,
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fafaf9" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0c0e" },
+  ],
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <body
-        className={`${inter.variable} ${orbitron.variable} ${shareTech.variable} antialiased bg-cyber-black text-foreground font-sans`}
-      >
-        <div className="scanlines" />
-        {children}
-      </body>
+    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${mono.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className="font-sans">{children}</body>
     </html>
   );
 }
