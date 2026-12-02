@@ -279,7 +279,7 @@ export default function Hero() {
           {/* Name Header */}
           <div className="flex flex-col space-y-2">
             <motion.h1
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.2 }}
               className="aurora-text font-sans font-extrabold text-4xl sm:text-7xl text-white tracking-tight uppercase drop-shadow-[0_2px_20px_rgba(0,240,255,0.15)]"
@@ -303,7 +303,7 @@ export default function Hero() {
           </div>
 
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.5 }}
             className="text-white/70 max-w-xl text-sm sm:text-base leading-relaxed"
@@ -402,8 +402,9 @@ export default function Hero() {
             <div className="absolute inset-0 p-4 z-10">
               <div className="relative w-full h-full rounded-2xl overflow-hidden border border-zinc-850 bg-zinc-950">
                 <Image
-                  src="/arunendra_photo.jpeg"
-                  alt="Arunendra Tripathi Avatar Hologram"
+                  src="/arunendra_photo.webp"
+                  alt="Portrait of Arunendra Tripathi"
+                  sizes="(min-width: 640px) 320px, 250px"
                   fill
                   priority
                   className="object-cover opacity-90 group-hover:scale-102 transition-transform duration-700"

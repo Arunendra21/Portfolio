@@ -10,6 +10,7 @@ const NAV_ITEMS = [
   { id: "tech", label: "TECH", hash: "#tech" },
   { id: "projects", label: "PROJECTS", hash: "#projects" },
   { id: "experience", label: "EXPERIENCE", hash: "#experience" },
+  { id: "faq", label: "FAQ", hash: "#faq" },
   { id: "contact", label: "CONTACT", hash: "#contact" },
 ];
 
