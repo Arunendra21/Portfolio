@@ -9,12 +9,19 @@ function Entry({ item, n }: { item: ExperienceItem; n: number }) {
       <span aria-hidden="true" className="absolute -left-6 top-8 h-[9px] w-[9px] rounded-full border-2 border-accent bg-bg sm:-left-8 sm:h-[11px] sm:w-[11px]" />
       <TiltCard max={3} className="card p-6 sm:p-7">
         <div className="relative">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-            <h4 className="text-lg font-semibold tracking-tight text-fg">{item.org}</h4>
-            <p className="font-mono text-xs text-subtle">{item.period}</p>
+          <div className="flex items-start gap-4">
+            <span aria-hidden="true" className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-accent/30 bg-accent/10 font-mono text-sm font-semibold text-accent">
+              {item.mono}
+            </span>
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                <h4 className="text-lg font-semibold tracking-tight text-fg">{item.org}</h4>
+                <p className="font-mono text-xs text-subtle">{item.period}</p>
+              </div>
+              <p className="mt-0.5 text-sm text-fg/90">{item.role}</p>
+              <p className="text-xs text-subtle">{item.location}</p>
+            </div>
           </div>
-          <p className="mt-1 text-sm text-fg/90">{item.role}</p>
-          <p className="text-xs text-subtle">{item.location}</p>
           <ul className="mt-4 space-y-2 text-sm leading-relaxed text-muted">
             {item.points.map((p) => (
               <li key={p} className="flex gap-3">
@@ -49,7 +56,7 @@ function Group({ title, items }: { title: string; items: ExperienceItem[] }) {
 
 export default function Experience() {
   return (
-    <Section id="experience" eyebrow="Experience" title="Research and industry internships" intro="Two research internships and two software engineering internships, listed separately below.">
+    <Section id="experience" eyebrow="Experience" title="Where I’ve worked and researched">
       <div className="space-y-14">
         <Group title="Research" items={RESEARCH} />
         <Group title="Industry" items={INDUSTRY} />

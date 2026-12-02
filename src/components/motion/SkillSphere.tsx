@@ -21,16 +21,17 @@ export default function SkillSphere({ words }: { words: string[] }) {
     let dragging = false, lx = 0, ly = 0;
 
     const render = () => {
-      const R = el.clientWidth * 0.38;
+      const R = el.clientWidth * 0.42;
       const cx = Math.cos(angX), sx = Math.sin(angX), cy = Math.cos(angY), sy = Math.sin(angY);
       points.forEach((p, i) => {
         const x1 = p.x * cy + p.z * sy, z1 = -p.x * sy + p.z * cy;
         const y2 = p.y * cx - z1 * sx, z2 = p.y * sx + z1 * cx;
-        const scale = (z2 + 2) / 3;
+        const depth = (z2 + 1) / 2;
+        const scale = 0.62 + depth * 0.55;
         const node = items.current[i];
         if (node) {
           node.style.transform = `translate(-50%, -50%) translate3d(${x1 * R}px, ${y2 * R}px, 0) scale(${scale})`;
-          node.style.opacity = String(0.25 + ((z2 + 1) / 2) * 0.75);
+          node.style.opacity = String(0.1 + depth * depth * 0.9);
           node.style.zIndex = String(Math.round(z2 * 100) + 100);
         }
       });
@@ -75,7 +76,7 @@ export default function SkillSphere({ words }: { words: string[] }) {
           key={w}
           ref={(n) => { items.current[i] = n; }}
           aria-hidden="true"
-          className="absolute left-1/2 top-1/2 whitespace-nowrap rounded-md px-1.5 font-mono text-xs text-fg transition-colors hover:text-accent sm:text-sm"
+          className="absolute left-1/2 top-1/2 whitespace-nowrap rounded-md px-1.5 font-mono text-xs font-medium text-fg transition-colors hover:text-accent sm:text-[13px]"
         >
           {w}
         </span>

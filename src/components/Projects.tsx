@@ -1,8 +1,9 @@
 import Image from "next/image";
-import { ArrowUpRight, Network } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { FEATURED_PROJECTS, LINKS, MORE_PROJECTS, type Project } from "@/data/content";
 import { GitHubIcon } from "./Icons";
 import TiltCard from "./motion/TiltCard";
+import ProjectCover from "./ProjectCover";
 import Section from "./Section";
 
 function ProjectLinks({ p }: { p: Project }) {
@@ -24,27 +25,14 @@ function ProjectLinks({ p }: { p: Project }) {
 }
 
 function Cover({ p }: { p: Project }) {
-  if (p.image) {
-    const contain = p.image.includes("codeorbit");
+  if (p.cover) return <ProjectCover kind={p.cover} title={p.title} />;
+  if (p.image)
     return (
       <div className="relative aspect-[16/9] overflow-hidden border-b border-line bg-elevated">
-        <Image
-          src={p.image}
-          alt={`${p.title} preview`}
-          fill
-          sizes="(min-width: 1024px) 560px, (min-width: 640px) 50vw, 100vw"
-          className={contain ? "object-contain p-10 transition-transform duration-700 group-hover:scale-105" : "object-cover transition-transform duration-700 group-hover:scale-[1.06]"}
-        />
+        <Image src={p.image} alt={`${p.title} preview`} fill sizes="(min-width: 1024px) 560px, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.06]" />
       </div>
     );
-  }
-  // No real screenshot: a quiet icon cover instead of a fake image.
-  return (
-    <div className="flex aspect-[16/9] flex-col items-center justify-center gap-3 border-b border-line bg-elevated">
-      <Network className="h-12 w-12 text-accent transition-transform duration-700 group-hover:rotate-12 group-hover:scale-110" strokeWidth={1.5} aria-hidden="true" />
-      <p className="font-mono text-xs text-subtle">{p.tech.slice(0, 4).join(" / ")}</p>
-    </div>
-  );
+  return null;
 }
 
 export default function Projects() {

@@ -199,3 +199,29 @@ html.theme-fade, html.theme-fade * {
   .hero-in, .char, .ring-spin, .float, .pulse-dot, .caret { animation: none !important; }
   .shine::after { display: none; }
 }
+
+/* Project cover illustrations: idle motion is subtle, hover brings them to life */
+.cover .cv-spin { transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
+.group:hover .cover .cv-spin { transform: rotate(160deg); }
+.cover .cv-cell { transition: opacity 0.5s ease, transform 0.5s ease; transform-box: fill-box; transform-origin: center; }
+.group:hover .cover .cv-cell { transform: scale(1.12); }
+.cover .cv-slide { transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+.group:hover .cover .cv-slide { transform: translateX(10px); }
+@keyframes cv-dash { to { stroke-dashoffset: -24; } }
+.cover .cv-dash { stroke-dasharray: 6 6; }
+.group:hover .cover .cv-dash { animation: cv-dash 0.8s linear infinite; }
+@keyframes cv-blink { 50% { opacity: 0.2; } }
+.cover .cv-blink { animation: cv-blink 1.4s ease-in-out infinite; }
+.cover .cv-draw { stroke-dasharray: 260; stroke-dashoffset: 0; transition: stroke-dashoffset 0.9s ease; }
+.group:hover .cover .cv-draw { animation: cv-redraw 1s ease; }
+@keyframes cv-redraw { from { stroke-dashoffset: 260; } to { stroke-dashoffset: 0; } }
+.cover .cv-grow { transform-box: fill-box; transform-origin: left; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+.group:hover .cover .cv-grow { transform: scaleX(1.04); }
+@keyframes cv-wave { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.45); } }
+.cover .cv-wave { transform-box: fill-box; transform-origin: center; }
+.group:hover .cover .cv-wave { animation: cv-wave 0.9s ease-in-out infinite; }
+.cover svg { transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+.group:hover .cover svg { transform: scale(1.03); }
+@media (prefers-reduced-motion: reduce) {
+  .cover *, .cover svg { animation: none !important; transition: none !important; transform: none !important; }
+}

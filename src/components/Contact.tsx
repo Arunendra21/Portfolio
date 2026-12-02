@@ -7,7 +7,7 @@ import TerminalContact from "./motion/TerminalContact";
 export default function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="relative overflow-hidden border-t border-line py-20 sm:py-28">
-      <div aria-hidden="true" className="float pointer-events-none absolute -right-32 top-10 h-80 w-80 rounded-full bg-accent/10 blur-3xl" />
+      <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[28rem] w-[56rem] max-w-full -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/[0.06] blur-3xl" />
       <div className="container-page relative grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-center">
         <div className="reveal" data-anim="left">
           <p className="eyebrow">Contact</p>
