@@ -2,373 +2,101 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Design tokens: one neutral scale + a single accent, for light and dark */
 :root {
-  --background: #030308;
-  --foreground: #f3f4f6;
-  --glow-cyan: rgba(0, 240, 255, 0.4);
-  --glow-purple: rgba(185, 35, 255, 0.4);
+  --bg: 250 250 249;
+  --surface: 255 255 255;
+  --elevated: 244 244 242;
+  --line: 228 228 224;
+  --fg: 24 24 27;
+  --muted: 82 82 91;
+  --subtle: 105 105 113;
+  --accent: 13 115 105;
+  --accent-fg: 255 255 255;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: 11 12 14;
+  --surface: 19 20 23;
+  --elevated: 27 29 33;
+  --line: 40 42 48;
+  --fg: 236 237 239;
+  --muted: 161 163 171;
+  --subtle: 118 121 130;
+  --accent: 64 201 178;
+  --accent-fg: 8 22 20;
+  color-scheme: dark;
 }
 
 @layer base {
-  body {
-    color: var(--foreground);
-    background: var(--background);
-    font-family: var(--font-inter), sans-serif;
-    overflow-x: hidden;
+  html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-bg text-fg antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  ::selection {
+    background: rgb(var(--accent) / 0.25);
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 2px;
+    border-radius: 4px;
   }
 }
 
-/* Slim Glowing Cybernetic Scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: #030308;
-  border-left: 1px solid rgba(0, 240, 255, 0.05);
-}
-
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #00f0ff, #b923ff);
-  border-radius: 3px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #00f0ff;
-  box-shadow: 0 0 10px #00f0ff;
-}
-
-/* Custom Selection Highlight */
-::selection {
-  background: rgba(0, 240, 255, 0.3);
-  color: #ffffff;
-  text-shadow: 0 0 5px #00f0ff;
-}
-
-/* Cybernetic Glassmorphic Panel Card */
-.cyber-card {
-  position: relative;
-  background: rgba(8, 8, 21, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(16px);
-  border-radius: 12px;
-  overflow: hidden;
-  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
-}
-
-.cyber-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(135deg, rgba(0, 240, 255, 0.05), transparent 60%);
-  z-index: 1;
-  pointer-events: none;
-}
-
-/* Interactive Cyber Corner Tech Tabs */
-.tech-corner::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 12px;
-  height: 12px;
-  border-top: 2px solid #00f0ff;
-  border-right: 2px solid #00f0ff;
-  pointer-events: none;
-}
-
-.tech-corner::before {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 12px;
-  height: 12px;
-  border-bottom: 2px solid #b923ff;
-  border-left: 2px solid #b923ff;
-  pointer-events: none;
-}
-
-/* Glowing Neon Text */
-.text-neon-cyan {
-  text-shadow: 0 0 10px rgba(0, 240, 255, 0.5), 0 0 20px rgba(0, 240, 255, 0.2);
-}
-
-.text-neon-purple {
-  text-shadow: 0 0 10px rgba(185, 35, 255, 0.5), 0 0 20px rgba(185, 35, 255, 0.2);
-}
-
-.text-neon-emerald {
-  text-shadow: 0 0 10px rgba(0, 255, 179, 0.5), 0 0 20px rgba(0, 255, 179, 0.2);
-}
-
-/* Futuristic Scanline Overlay */
-.scanlines {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-    rgba(18, 16, 16, 0) 50%,
-    rgba(0, 0, 0, 0.25) 50%
-  ), linear-gradient(
-    90deg,
-    rgba(255, 0, 0, 0.03),
-    rgba(0, 255, 0, 0.01),
-    rgba(0, 0, 255, 0.03)
-  );
-  background-size: 100% 4px, 6px 100%;
-  z-index: 9999;
-  pointer-events: none;
-  opacity: 0.15;
-}
-
-/* Cybernetic Grid Scroll Layer */
-.bg-grid-lines {
-  background-size: 40px 40px;
-  background-image: 
-    linear-gradient(to right, rgba(0, 240, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
-}
-
-/* Hologram Glow Grid Dot */
-.bg-dot-matrix {
-  background-size: 20px 20px;
-  background-image: radial-gradient(rgba(0, 240, 255, 0.08) 1px, transparent 1px);
-}
-
-
-
-/* Digital Grid Lines decoration */
-.grid-decor {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  border: 1px dashed rgba(0, 240, 255, 0.1);
-  pointer-events: none;
-}
-
-.grid-decor-h {
-  position: absolute;
-  left: 0;
-  width: 100%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.2), transparent);
-  pointer-events: none;
-}
-
-.grid-decor-v {
-  position: absolute;
-  top: 0;
-  width: 1px;
-  height: 100%;
-  background: linear-gradient(180deg, transparent, rgba(0, 240, 255, 0.2), transparent);
-  pointer-events: none;
-}
-
-/* CSS Glitch Hover Trigger */
-.hover-glitch:hover {
-  animation: glitch 0.3s linear infinite;
-}
-
-/* ==========================================================================
-   ENHANCEMENT LAYER - reusable motion & hover utilities (2026 refresh)
-   Cohesive cyan→purple engineering aesthetic. No content changes.
-   ========================================================================== */
-
-/* --- Refined glowing scrollbar --- */
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #00f0ff, #6d5cff 55%, #b923ff);
-  border-radius: 3px;
-  box-shadow: inset 0 0 4px rgba(0, 0, 0, 0.4);
-}
-* {
-  scrollbar-width: thin;
-  scrollbar-color: #00f0ff #030308;
-}
-
-/* --- Aurora animated gradient text (section titles / hero name) --- */
-.aurora-text {
-  background-image: linear-gradient(
-    100deg,
-    #ffffff 0%,
-    #7dd3fc 22%,
-    #a78bfa 44%,
-    #ffffff 66%,
-    #7dd3fc 88%,
-    #ffffff 100%
-  );
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-  animation: aurora-pan 9s linear infinite;
-}
-@keyframes aurora-pan {
-  to {
-    background-position: 200% center;
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-page px-5 sm:px-8;
+  }
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.14em] text-accent;
+  }
+  .section-title {
+    @apply mt-3 text-3xl font-semibold tracking-tight text-fg sm:text-4xl;
+  }
+  .card {
+    @apply rounded-2xl border border-line bg-surface;
+  }
+  .chip {
+    @apply inline-flex items-center rounded-md border border-line bg-elevated px-2 py-0.5 font-mono text-[11px] text-muted;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition-colors;
+  }
+  .btn-primary {
+    @apply btn bg-fg text-bg hover:bg-fg/85;
+  }
+  .btn-secondary {
+    @apply btn border border-line bg-surface text-fg hover:bg-elevated;
+  }
+  .link {
+    @apply text-fg underline decoration-line underline-offset-4 transition-colors hover:decoration-accent;
   }
 }
 
-/* --- Decorative shimmering underline for centered section headers --- */
-.heading-underline {
-  position: relative;
+/* Scroll reveal: content is only hidden once the observer is running
+   (html.reveal-ready), so crawlers, no-JS visitors and script failures
+   always see everything. */
+.reveal-ready .reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
 }
-.heading-underline::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: -16px;
-  transform: translateX(-50%);
-  width: 96px;
-  height: 2px;
-  border-radius: 2px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    #00f0ff 35%,
-    #b923ff 65%,
-    transparent
-  );
-  background-size: 200% 100%;
-  box-shadow: 0 0 14px rgba(0, 240, 255, 0.45);
-  animation: underline-shimmer 5s linear infinite;
+.reveal-ready .reveal.is-visible {
+  opacity: 1;
+  transform: none;
 }
-@keyframes underline-shimmer {
-  to {
-    background-position: 200% 0;
-  }
-}
-
-/* --- Light sheen sweep on hover (cards) --- */
-.sheen {
-  position: relative;
-  overflow: hidden;
-}
-.sheen::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -160%;
-  width: 80%;
-  height: 100%;
-  background: linear-gradient(
-    115deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.09) 45%,
-    rgba(0, 240, 255, 0.06) 55%,
-    transparent 100%
-  );
-  transform: skewX(-18deg);
-  pointer-events: none;
-  z-index: 20;
-}
-.sheen:hover::after {
-  animation: sheen-sweep 0.95s ease;
-}
-@keyframes sheen-sweep {
-  to {
-    left: 170%;
-  }
-}
-
-/* --- Colored glow + border tint on hover (pairs with existing scale) --- */
-.card-glow {
-  transition: box-shadow 0.45s ease, border-color 0.45s ease;
-}
-.card-glow:hover {
-  border-color: rgba(0, 240, 255, 0.4) !important;
-  box-shadow: 0 0 0 1px rgba(0, 240, 255, 0.12),
-    0 22px 55px -18px rgba(0, 240, 255, 0.28),
-    0 8px 30px rgba(0, 0, 0, 0.6);
-}
-
-/* --- Icon chip pop: lifts + glows on hover (social / meta chips) --- */
-.icon-pop {
-  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
-    box-shadow 0.3s ease, border-color 0.3s ease, color 0.3s ease;
-}
-.icon-pop:hover {
-  transform: translateY(-4px) scale(1.08);
-  border-color: rgba(0, 240, 255, 0.5) !important;
-  box-shadow: 0 8px 24px -6px rgba(0, 240, 255, 0.4);
-}
-
-/* --- Gentle floating loop (profile frame / accents) --- */
-.float-slow {
-  animation: float-slow 7s ease-in-out infinite;
-}
-@keyframes float-slow {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
-/* --- Conic rotating gradient ring (behind hologram/profile) --- */
-.conic-ring::before {
-  content: "";
-  position: absolute;
-  inset: -2px;
-  border-radius: inherit;
-  padding: 2px;
-  background: conic-gradient(
-    from 0deg,
-    rgba(0, 240, 255, 0.5),
-    rgba(185, 35, 255, 0.5),
-    rgba(0, 255, 179, 0.4),
-    rgba(0, 240, 255, 0.5)
-  );
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  animation: spin 6s linear infinite;
-  opacity: 0.55;
-  pointer-events: none;
-  z-index: 5;
-}
-
-/* --- Scroll-driven top progress bar --- */
-.scroll-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2.5px;
-  transform-origin: 0 50%;
-  background: linear-gradient(90deg, #00f0ff, #6d5cff, #b923ff, #00ffb3);
-  box-shadow: 0 0 12px rgba(0, 240, 255, 0.6);
-  z-index: 10000;
-}
-
-/* --- Accessible focus rings --- */
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-textarea:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 2px rgba(0, 240, 255, 0.6), 0 0 12px rgba(0, 240, 255, 0.3);
-  border-radius: 8px;
-}
-
-/* --- Respect reduced-motion preferences --- */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-ready .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }

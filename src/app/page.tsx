@@ -1,44 +1,39 @@
-import ScrollProgress from "@/components/ScrollProgress";
-import CustomCursor from "@/components/CustomCursor";
-import GlowingMouseTrail from "@/components/GlowingMouseTrail";
-import Navbar from "@/components/Navbar";
+import SiteHeader from "@/components/SiteHeader";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
-import TechStack from "@/components/TechStack";
-import Projects from "@/components/Projects";
 import Experience from "@/components/Experience";
+import Projects from "@/components/Projects";
 import Achievements from "@/components/Achievements";
-import TerminalContact from "@/components/TerminalContact";
-import Footer from "@/components/Footer";
-import OrbAssistant from "@/components/OrbAssistant";
 import Faq from "@/components/Faq";
+import Contact from "@/components/Contact";
+import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
+import RevealObserver from "@/components/RevealObserver";
+import { getGitHubContributions, getLeetCodeStats } from "@/lib/live";
 import { FAQS, SAME_AS, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
+import { PROFILE } from "@/data/content";
 
-// Server component: the full page HTML is rendered on the server, so search
-// engines get all content in the first response (no JS-only boot screen).
-export default function Home() {
-  const person = {
-    "@type": "Person",
-    "@id": `${SITE_URL}/#person`,
-    name: SITE_NAME,
-    url: SITE_URL,
-    image: `${SITE_URL}/arunendra_photo.jpeg`,
-    jobTitle: "Full Stack & Go Software Engineer, AI/ML Researcher",
-    description:
-      "B.Tech Computer Science and Engineering student at IIIT Manipur building Go + Fiber backends, React/Next.js frontends and AI systems; research intern at IIIT Vadodara and NIT Warangal; Kaggle Bronze Medalist.",
-    alumniOf: {
-      "@type": "CollegeOrUniversity",
-      name: "Indian Institute of Information Technology, Manipur",
-    },
-    knowsAbout: ["Go", "Golang", "Next.js", "React", "TypeScript", "Machine Learning", "Reversible Data Hiding", "Image Security"],
-    sameAs: SAME_AS,
-  };
+// Statically rendered; live stats refresh at most once a day.
+export const revalidate = 86400;
+
+export default async function Home() {
+  const [leetcode, github] = await Promise.all([getLeetCodeStats(), getGitHubContributions()]);
 
   const graph = {
     "@context": "https://schema.org",
     "@graph": [
-      person,
+      {
+        "@type": "Person",
+        "@id": `${SITE_URL}/#person`,
+        name: SITE_NAME,
+        url: SITE_URL,
+        image: `${SITE_URL}/arunendra_photo.jpeg`,
+        jobTitle: "AI/ML Engineer and Software Developer",
+        description: PROFILE.intro,
+        alumniOf: { "@type": "CollegeOrUniversity", name: PROFILE.education.institution },
+        knowsAbout: ["Machine Learning", "Deep Learning", "Large Language Models", "Retrieval-Augmented Generation", "Python", "Go", "React", "Reversible Data Hiding"],
+        sameAs: SAME_AS,
+      },
       {
         "@type": "WebSite",
         "@id": `${SITE_URL}/#website`,
@@ -65,36 +60,29 @@ export default function Home() {
       {
         "@type": "FAQPage",
         "@id": `${SITE_URL}/#faq`,
-        mainEntity: FAQS.map(({ q, a }) => ({
-          "@type": "Question",
-          name: q,
-          acceptedAnswer: { "@type": "Answer", text: a },
-        })),
+        mainEntity: FAQS.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
       },
     ],
   };
 
   return (
-    <div className="relative min-h-screen bg-cyber-black text-foreground selection:bg-cyber-cyan/30">
+    <>
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-surface focus:px-3 focus:py-2">
+        Skip to content
+      </a>
       <JsonLd data={graph} />
-      <ScrollProgress />
-      <CustomCursor />
-      <GlowingMouseTrail />
-      <Navbar />
-
-      <main className="relative w-full overflow-x-hidden">
+      <SiteHeader />
+      <main id="main">
         <Hero />
         <About />
-        <TechStack />
-        <Projects />
         <Experience />
-        <Achievements />
+        <Projects />
+        <Achievements leetcode={leetcode} github={github} />
         <Faq />
-        <TerminalContact />
+        <Contact />
       </main>
-
-      <OrbAssistant />
       <Footer />
-    </div>
+      <RevealObserver />
+    </>
   );
 }
