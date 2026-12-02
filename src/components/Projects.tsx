@@ -32,7 +32,7 @@ const PROJECTS: Project[] = [
       "Firebase authentication with automated data synchronization workflows."
     ],
     tech: ["Next.js", "React", "TypeScript", "Node.js", "Express.js", "MongoDB", "Firebase"],
-    image: "/codeorbit_logo.png",
+    image: "/codeorbit_logo.webp",
     architecture: "Next.js Dashboard <--> Express API Core <--> MongoDB & Groq LLaMA 3.3 70B Engine",
     github: "https://github.com/Arunendra21/Codeorbit",
     demo: "https://codeorbit-psi.vercel.app/",
@@ -49,7 +49,7 @@ const PROJECTS: Project[] = [
       "ruff / mypy static checks, documented via an SRS and threat model."
     ],
     tech: ["Python", "unittest", "ruff", "mypy"],
-    image: "/worsegpu.jpg",
+    image: "/worsegpu.webp",
     architecture: "WorseGPUAllocator Core <--> Event Tracer & Invariant Validator <--> CLI + Benchmark Harness",
     github: "https://github.com/Arunendra21/worse-gpu-allocator",
     demo: "https://github.com/Arunendra21/worse-gpu-allocator",
@@ -66,7 +66,7 @@ const PROJECTS: Project[] = [
       "Personalised greeting for returning callers identified by mobile number."
     ],
     tech: ["Python", "LiveKit", "Google Gemini", "Deepgram", "Murf TTS", "SQLite"],
-    image: "/moneymitra.jpg",
+    image: "/moneymitra.webp",
     architecture: "Caller Voice <--> LiveKit + Deepgram STT <--> Gemini Agent + Murf TTS <--> SQLite Caller Memory",
     github: "https://github.com/Arunendra21/moneymitra-voice-agent",
     demo: "https://github.com/Arunendra21/moneymitra-voice-agent",
@@ -83,7 +83,7 @@ const PROJECTS: Project[] = [
       "Zero-dependency core - installable via pip install clairoute."
     ],
     tech: ["Python", "Anthropic Claude", "Ollama", "PyPI"],
-    image: "/clairoute.jpg",
+    image: "/clairoute.webp",
     architecture: "Prompt <--> Difficulty Router <--> Claude Haiku / Sonnet / Opus or Local Ollama Models",
     github: "https://github.com/Arunendra21/clairoute",
     demo: "https://pypi.org/project/clairoute/",
@@ -100,7 +100,7 @@ const PROJECTS: Project[] = [
       "Live interactive Streamlit demo for real-time sentiment predictions."
     ],
     tech: ["Python", "TensorFlow", "Keras", "SimpleRNN", "Streamlit"],
-    image: "/imdb-rnn.jpg",
+    image: "/imdb-rnn.webp",
     architecture: "Review Text <--> Tokeniser + Padding (500) <--> Embedding + SimpleRNN <--> Sigmoid Sentiment Score",
     github: "https://github.com/Arunendra21/imdb-sentiment-analysis-rnn",
     demo: "https://imdb-sentiment-analysis-rnn-tcdwkfqmtpcqnxvesaxbqd.streamlit.app/",
@@ -117,7 +117,7 @@ const PROJECTS: Project[] = [
       "Trained .h5 models and a Streamlit app included in the repository."
     ],
     tech: ["Python", "TensorFlow", "Keras", "LSTM", "GRU", "Google Colab"],
-    image: "/next-word-lstm.jpg",
+    image: "/next-word-lstm.webp",
     architecture: "Hamlet Text <--> Tokeniser + Sequences <--> LSTM / GRU Model <--> Next-Word Probabilities",
     github: "https://github.com/Arunendra21/next-word-prediction-lstm-gru",
     demo: "https://colab.research.google.com/drive/1cg0Rs1vcje7qMKQfhyAW7jn8cPVKLbq3",
@@ -134,7 +134,7 @@ const PROJECTS: Project[] = [
       "Graceful offline fallback so the companion never leaves a dead line."
     ],
     tech: ["JavaScript", "Node.js", "Web Speech API", "LLM APIs"],
-    image: "/warmline.jpg",
+    image: "/warmline.webp",
     architecture: "Browser Voice (Web Speech API) <--> Zero-Dependency Node Server <--> LLM Structured JSON (reply / lang / emotion)",
     github: "https://github.com/Arunendra21/warmline",
     demo: "https://github.com/Arunendra21/warmline",
@@ -151,7 +151,7 @@ const PROJECTS: Project[] = [
       "Fast Vite-based React + TypeScript client."
     ],
     tech: ["React", "TypeScript", "Vite", "Tailwind CSS", "KaTeX", "Google Gemini 2.5 Flash"],
-    image: "/scholarsynth.png",
+    image: "/scholarsynth.webp",
     architecture: "React + Vite Client <--> Google Gemini 2.5 Flash API <--> KaTeX Formula Renderer",
     github: "https://github.com/Arunendra21",
     demo: "https://github.com/Arunendra21",
@@ -242,8 +242,9 @@ export default function Projects() {
                   <div className="w-full h-full relative">
                     <Image
                       src={proj.image}
-                      alt={proj.title}
+                      alt={`${proj.title} project banner`}
                       fill
+                      sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
                       className={proj.id === "codeorbit" ? "object-contain p-6 group-hover:scale-[1.02] transition-transform duration-700 opacity-95" : "object-cover group-hover:scale-[1.03] transition-transform duration-700 opacity-80"}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent opacity-90" />
@@ -344,9 +345,10 @@ export default function Projects() {
                       <div className="absolute inset-0 bg-cyber-grid-pattern bg-[size:20px_20px] opacity-[0.03]" />
                       <div className="relative w-full max-w-[420px] h-full">
                         <Image
-                          src="/codeorbit_logo.png"
+                          src="/codeorbit_logo.webp"
                           alt="CodeOrbit Logo"
                           fill
+                          sizes="420px"
                           className="object-contain"
                           priority
                         />
@@ -364,8 +366,9 @@ export default function Projects() {
                     <div className="w-full h-full relative">
                       <Image
                         src={activeProject.image}
-                        alt={activeProject.title}
+                        alt={`${activeProject.title} project banner`}
                         fill
+                        sizes="(min-width: 768px) 768px, 100vw"
                         className="object-cover opacity-60"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#0d0d12] via-transparent to-transparent opacity-95" />

@@ -73,12 +73,16 @@ export default function Footer() {
               { label: "TECH", hash: "#tech" },
               { label: "PROJECTS", hash: "#projects" },
               { label: "EXPERIENCE", hash: "#experience" },
+              { label: "ACHIEVEMENTS", hash: "#achievements" },
+              { label: "FAQ", hash: "#faq" },
               { label: "CONTACT", hash: "#contact" },
+              { label: "RESUME", hash: "/Arunendra_Tripathi_Resume.pdf" },
             ].map((link) => (
               <a
                 key={link.label}
                 href={link.hash}
                 onClick={(e) => {
+                  if (!link.hash.startsWith("#")) return;
                   e.preventDefault();
                   document.querySelector(link.hash)?.scrollIntoView({ behavior: "smooth" });
                 }}
