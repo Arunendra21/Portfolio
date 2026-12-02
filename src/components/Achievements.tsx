@@ -65,19 +65,20 @@ export default function Achievements({
       <ul className="grid gap-4 md:grid-cols-2">
         {HIGHLIGHTS.map((h, i) => (
           <li key={h.title} className="reveal" data-anim={i ? "right" : "left"}>
-            <MaybeLink href={h.href} className="group card shine flex h-full gap-5 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent/40">
-              <div
-                className={`float grid h-14 w-14 shrink-0 place-items-center rounded-full transition-transform duration-500 group-hover:scale-110 group-hover:rotate-12 ${
-                  i === 0 ? "bg-[#c07a3c]/15 text-[#b06c2f] dark:text-[#e0a06a]" : "bg-accent/10 text-accent"
-                }`}
-              >
-                {i === 0 ? <Medal className="h-7 w-7" aria-hidden="true" /> : <Award className="h-7 w-7" aria-hidden="true" />}
+            <MaybeLink href={h.href} className="group card shine relative flex h-full flex-col overflow-hidden p-7 transition-all duration-300 hover:-translate-y-1 hover:border-accent/40">
+              <div aria-hidden="true" className={`absolute -right-10 -top-10 h-40 w-40 rounded-full blur-3xl transition-opacity duration-500 group-hover:opacity-100 ${i === 0 ? "bg-[#c07a3c]/25 opacity-60" : "bg-accent/20 opacity-60"}`} />
+              <div className="relative flex items-start justify-between gap-4">
+                <p className={`text-4xl font-semibold tracking-tight sm:text-5xl ${i === 0 ? "text-[#b06c2f] dark:text-[#e0a06a]" : "text-accent"}`}>{h.stat}</p>
+                <div className={`float grid h-12 w-12 shrink-0 place-items-center rounded-full transition-transform duration-500 group-hover:rotate-12 group-hover:scale-110 ${i === 0 ? "bg-[#c07a3c]/15 text-[#b06c2f] dark:text-[#e0a06a]" : "bg-accent/10 text-accent"}`}>
+                  {i === 0 ? <Medal className="h-6 w-6" aria-hidden="true" /> : <Award className="h-6 w-6" aria-hidden="true" />}
+                </div>
               </div>
-              <div>
-                <p className="text-lg font-semibold tracking-tight text-fg">{h.title}</p>
-                <p className="mt-1 text-sm text-muted">{h.issuer}</p>
-                {h.note && <p className="mt-2 text-sm text-muted">{h.note}</p>}
-                {h.date && <p className="mt-2 font-mono text-xs text-subtle">{h.date}</p>}
+              <p className="relative mt-6 text-lg font-semibold tracking-tight text-fg">{h.title}</p>
+              <p className="relative mt-1 text-sm text-muted">{h.issuer}</p>
+              {h.note && <p className="relative mt-3 text-sm text-muted">{h.note}</p>}
+              <div className="relative mt-auto flex items-center justify-between pt-5">
+                {h.date ? <p className="font-mono text-xs text-subtle">{h.date}</p> : <span />}
+                {h.href && <span className="inline-flex items-center gap-1 text-xs text-muted transition-colors group-hover:text-accent">Certificate <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" /></span>}
               </div>
             </MaybeLink>
           </li>
@@ -85,8 +86,8 @@ export default function Achievements({
       </ul>
 
       {/* Coding activity */}
-      <div className="mt-6 grid gap-4 lg:grid-cols-[1fr_1.4fr]">
-        <div className="reveal card shine min-w-0 p-6" data-anim="left">
+      <div className="mt-6 grid gap-4 lg:grid-cols-[1fr_1.6fr]">
+        <div className="reveal card shine flex min-w-0 flex-col p-6" data-anim="left">
           <div className="flex items-center justify-between">
             <p className="flex items-center gap-2 text-sm font-medium text-fg">
               <LeetCodeIcon className="h-4 w-4" /> LeetCode
@@ -112,7 +113,7 @@ export default function Achievements({
               </div>
             ))}
           </dl>
-          <ul className="mt-5 grid grid-cols-3 gap-2" aria-label="LeetCode badges">
+          <ul className="mt-auto grid grid-cols-3 gap-2 pt-5" aria-label="LeetCode badges">
             {LEETCODE_BADGES.map((b) => (
               <li key={b.title} className="group flex flex-col items-center text-center">
                 <Image src={b.image!} alt={`LeetCode ${b.title}`} width={72} height={72} className="h-16 w-16 drop-shadow-md transition-transform duration-700 [transform-style:preserve-3d] group-hover:-translate-y-1.5 group-hover:[transform:rotateY(360deg)] sm:h-[72px] sm:w-[72px]" />
@@ -142,21 +143,25 @@ export default function Achievements({
             )}
           </div>
 
-          <p className="mt-6 flex items-center gap-2 text-sm font-medium text-fg">
+
+        </div>
+      </div>
+
+      <div className="reveal card mt-4 p-6" data-anim="scale">
+          <p className="flex items-center gap-2 text-sm font-medium text-fg">
             <GitMerge className="h-4 w-4 text-accent" aria-hidden="true" /> Merged open-source pull requests
           </p>
-          <ul className="mt-3 divide-y divide-line text-sm">
+          <ul className="mt-3 grid text-sm md:grid-cols-2 md:gap-x-8">
             {OPEN_SOURCE_PRS.map((pr) => (
               <li key={pr.href}>
-                <a href={pr.href} target="_blank" rel="noopener noreferrer" className="group flex flex-col gap-0.5 py-2.5 transition-transform duration-300 hover:translate-x-1 sm:flex-row sm:items-baseline sm:gap-3">
-                  <span className="shrink-0 font-mono text-xs text-subtle sm:w-56 sm:truncate">{pr.repo}</span>
+                <a href={pr.href} target="_blank" rel="noopener noreferrer" className="group flex flex-col gap-0.5 border-b border-line py-3 transition-transform duration-300 hover:translate-x-1">
+                  <span className="truncate font-mono text-xs text-subtle">{pr.repo}</span>
                   <span className="text-muted transition-colors group-hover:text-accent">{pr.title}</span>
                 </a>
               </li>
             ))}
           </ul>
           <p className="mt-3 text-xs text-subtle">Also a Hacktoberfest 2024 and GSSoC 2025 contributor.</p>
-        </div>
       </div>
 
       {/* Certifications */}

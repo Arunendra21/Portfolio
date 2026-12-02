@@ -21,7 +21,7 @@ export const PROFILE = {
   },
   location: "Delhi, India",
   intro:
-    "I'm a final-year CSE (AI & Data Science) student at IIIT Manipur. I build machine learning systems and LLM-powered applications, and the backends and interfaces that ship them. So far that has meant two research internships (deep learning for image security, and optimisation for cloud scheduling) and two software internships, including building a Go-based network monitoring platform at Dciphers.",
+    "Final-year CSE (AI & Data Science) student at IIIT Manipur. I build machine learning systems and LLM-powered products, and the Go, Node and React software that ships them.",
 };
 
 export const FOCUS_AREAS = [
@@ -35,6 +35,7 @@ export const FOCUS_AREAS = [
 
 export type ExperienceItem = {
   org: string;
+  mono: string;
   role: string;
   period: string;
   location: string;
@@ -46,6 +47,7 @@ export type ExperienceItem = {
 export const RESEARCH: ExperienceItem[] = [
   {
     org: "IIIT Vadodara",
+    mono: "IV",
     role: "Research Intern, Reversible Data Hiding & Image Security",
     period: "Jan 2026 – Jul 2026",
     location: "Remote",
@@ -59,6 +61,7 @@ export const RESEARCH: ExperienceItem[] = [
   },
   {
     org: "NIT Warangal",
+    mono: "NW",
     role: "Research Intern, Machine Learning",
     period: "Dec 2025 – Jan 2026",
     location: "Warangal, on-site",
@@ -74,6 +77,7 @@ export const RESEARCH: ExperienceItem[] = [
 export const INDUSTRY: ExperienceItem[] = [
   {
     org: "Dciphers IT Solutions",
+    mono: "D",
     role: "Software Engineer Intern",
     period: "May 2026 – Jul 2026",
     location: "Noida, on-site",
@@ -87,6 +91,7 @@ export const INDUSTRY: ExperienceItem[] = [
   },
   {
     org: "Vandana Travel Experts",
+    mono: "VT",
     role: "Full Stack Developer Intern",
     period: "Aug 2026 – Sep 2026",
     location: "Remote",
@@ -112,6 +117,7 @@ export type Project = {
   highlights: string[];
   tech: string[];
   image?: string;
+  cover?: "codeorbit" | "scholarsynth" | "nms" | "clairoute" | "worsegpu" | "moneymitra";
   github?: string;
   demo?: { label: string; href: string };
   context?: string;
@@ -120,6 +126,7 @@ export type Project = {
 export const FEATURED_PROJECTS: Project[] = [
   {
     title: "CodeOrbit",
+    cover: "codeorbit",
     tagline: "Developer productivity platform",
     description:
       "Brings a developer's LeetCode, Codeforces, CodeChef, GeeksforGeeks and GitHub profiles into one dashboard, with consistency tracking and AI-generated practice recommendations.",
@@ -129,12 +136,12 @@ export const FEATURED_PROJECTS: Project[] = [
       "Firebase auth with scheduled profile sync",
     ],
     tech: ["Next.js", "TypeScript", "Express.js", "MongoDB", "Firebase", "Groq"],
-    image: "/codeorbit_logo.webp",
     github: "https://github.com/Arunendra21/Codeorbit",
     demo: { label: "Live demo", href: "https://codeorbit-psi.vercel.app/" },
   },
   {
     title: "ScholarSynth",
+    cover: "scholarsynth",
     tagline: "AI research paper analysis",
     description:
       "Turns an academic PDF into structured insight: objectives, methods, datasets, results and gaps, with plain-language summaries, equation explanations and Q&A over the paper.",
@@ -144,11 +151,11 @@ export const FEATURED_PROJECTS: Project[] = [
       "Built with a teammate for Google DeepMind's Vibe Code with Gemini 3 Pro hackathon on Kaggle",
     ],
     tech: ["React", "TypeScript", "Vite", "Gemini API", "KaTeX"],
-    image: "/scholarsynth.webp",
     demo: { label: "Open app", href: "https://ai.studio/apps/drive/1KavXJLrbgQnzL56VmelhStJONZk1w8uw" },
   },
   {
     title: "Network Management System",
+    cover: "nms",
     tagline: "Network discovery & monitoring",
     description:
       "Discovers devices on a network, polls them over SNMP and shows status, topology and alerts on a real-time dashboard.",
@@ -163,6 +170,7 @@ export const FEATURED_PROJECTS: Project[] = [
   },
   {
     title: "clairoute",
+    cover: "clairoute",
     tagline: "Cost-aware LLM router · on PyPI",
     description:
       "A small Python library that sends each prompt to the cheapest model likely to handle it, and escalates to a stronger model only when the cheap answer looks weak.",
@@ -172,12 +180,12 @@ export const FEATURED_PROJECTS: Project[] = [
       "Zero-dependency core, packaged and published to PyPI",
     ],
     tech: ["Python", "LLMs", "Anthropic API", "Ollama"],
-    image: "/clairoute.webp",
     github: "https://github.com/Arunendra21/clairoute",
     demo: { label: "PyPI", href: "https://pypi.org/project/clairoute/" },
   },
   {
     title: "WorseGPUAllocator",
+    cover: "worsegpu",
     tagline: "GPU memory allocation simulator",
     description:
       "A dependency-free Python simulator of GPU memory allocation strategies and their failure modes (fragmentation, oversizing, leaks and CPU fallback) that runs without CUDA hardware.",
@@ -187,11 +195,11 @@ export const FEATURED_PROJECTS: Project[] = [
       "CLI benchmarks, unit tests, ruff and mypy",
     ],
     tech: ["Python", "unittest", "mypy"],
-    image: "/worsegpu.webp",
     github: "https://github.com/Arunendra21/worse-gpu-allocator",
   },
   {
     title: "MoneyMitra",
+    cover: "moneymitra",
     tagline: "Voice agent with consented memory",
     description:
       "A financial voice agent that remembers returning callers between calls, but only after they explicitly agree, and can forget them on request.",
@@ -201,7 +209,6 @@ export const FEATURED_PROJECTS: Project[] = [
       "Consent gate before saving and a delete-my-data tool",
     ],
     tech: ["Python", "LiveKit", "Gemini", "Deepgram", "SQLite"],
-    image: "/moneymitra.webp",
     github: "https://github.com/Arunendra21/moneymitra-voice-agent",
   },
 ];
@@ -266,6 +273,7 @@ export type Badge = {
   image?: string;
   href?: string;
   note?: string;
+  stat?: string;
 };
 
 export const HIGHLIGHTS: Badge[] = [
@@ -274,11 +282,14 @@ export const HIGHLIGHTS: Badge[] = [
     issuer: "Biohub: Cell Tracking During Development",
     date: "Sep 2026",
     note: "Ranked 287th of 3,947 teams (team of four)",
+    stat: "Top 8%",
     href: "https://www.kaggle.com/certification/competitions/arunendratripathi03/biohub-cell-tracking-during-development",
   },
   {
     title: "National Semifinalist",
-    issuer: "Flipkart GRiD 7.0",
+    issuer: "Flipkart",
+    note: "Flipkart's national engineering challenge for students",
+    stat: "GRiD 7.0",
   },
 ];
 
