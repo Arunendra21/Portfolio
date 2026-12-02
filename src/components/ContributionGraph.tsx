@@ -1,4 +1,5 @@
 import type { ContributionDay } from "@/lib/live";
+import CountUp from "./motion/CountUp";
 
 const LEVEL = ["bg-elevated", "bg-accent/25", "bg-accent/50", "bg-accent/75", "bg-accent"];
 
@@ -20,7 +21,8 @@ export default function ContributionGraph({ days, total }: { days: ContributionD
           {cells.map((d, i) => (
             <span
               key={i}
-              className={`h-[10px] w-[10px] rounded-[2px] ${d ? LEVEL[d.level] : "bg-transparent"}`}
+              className={`cell h-[10px] w-[10px] rounded-[2px] transition-transform hover:scale-150 ${d ? LEVEL[d.level] : "bg-transparent"}`}
+              style={{ "--col": Math.floor(i / 7) } as React.CSSProperties}
               title={d ? `${d.count} contribution${d.count === 1 ? "" : "s"} on ${d.date}` : undefined}
             />
           ))}
@@ -28,7 +30,7 @@ export default function ContributionGraph({ days, total }: { days: ContributionD
       </div>
       <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-3 text-xs text-subtle">
         <span>
-          {total.toLocaleString("en-US")} contributions in the last 12 months
+          <CountUp value={total} /> contributions in the last 12 months
         </span>
         <span className="flex items-center gap-1" aria-hidden="true">
           Less {LEVEL.map((c) => <span key={c} className={`h-[10px] w-[10px] rounded-[2px] ${c}`} />)} More

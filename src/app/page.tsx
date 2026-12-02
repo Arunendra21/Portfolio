@@ -9,6 +9,10 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import RevealObserver from "@/components/RevealObserver";
+import ScrollProgress from "@/components/motion/ScrollProgress";
+import CursorEffects from "@/components/motion/CursorEffects";
+import Intro from "@/components/motion/Intro";
+import OrbAssistant from "@/components/motion/OrbAssistant";
 import { getGitHubContributions, getLeetCodeStats } from "@/lib/live";
 import { FAQS, SAME_AS, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import { PROFILE } from "@/data/content";
@@ -71,9 +75,12 @@ export default async function Home() {
         Skip to content
       </a>
       <JsonLd data={graph} />
+      <Intro />
+      <ScrollProgress />
+      <CursorEffects />
       <SiteHeader />
       <main id="main">
-        <Hero />
+        <Hero leetcodeSolved={leetcode.total} contributions={github?.total ?? null} />
         <About />
         <Experience />
         <Projects />
@@ -82,6 +89,7 @@ export default async function Home() {
         <Contact />
       </main>
       <Footer />
+      <OrbAssistant />
       <RevealObserver />
     </>
   );

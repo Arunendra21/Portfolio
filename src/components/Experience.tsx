@@ -1,30 +1,35 @@
 import { COMMUNITY, INDUSTRY, RESEARCH, type ExperienceItem } from "@/data/content";
+import TiltCard from "./motion/TiltCard";
+import TimelineLine from "./motion/TimelineLine";
 import Section from "./Section";
 
-function Entry({ item }: { item: ExperienceItem }) {
+function Entry({ item, n }: { item: ExperienceItem; n: number }) {
   return (
-    <li className="reveal card p-6 sm:p-7">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-        <h4 className="text-lg font-semibold tracking-tight text-fg">{item.org}</h4>
-        <p className="font-mono text-xs text-subtle">{item.period}</p>
-      </div>
-      <p className="mt-1 text-sm text-fg/90">{item.role}</p>
-      <p className="text-xs text-subtle">{item.location}</p>
-      <ul className="mt-4 space-y-2 text-sm leading-relaxed text-muted">
-        {item.points.map((p) => (
-          <li key={p} className="flex gap-3">
-            <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-subtle" aria-hidden="true" />
-            {p}
-          </li>
-        ))}
-      </ul>
-      <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Technologies">
-        {item.tech.map((t) => (
-          <li key={t} className="chip">
-            {t}
-          </li>
-        ))}
-      </ul>
+    <li className="reveal relative" data-anim="right" style={{ "--i": n } as React.CSSProperties}>
+      <span aria-hidden="true" className="absolute -left-6 top-8 h-[9px] w-[9px] rounded-full border-2 border-accent bg-bg sm:-left-8 sm:h-[11px] sm:w-[11px]" />
+      <TiltCard max={3} className="card p-6 sm:p-7">
+        <div className="relative">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+            <h4 className="text-lg font-semibold tracking-tight text-fg">{item.org}</h4>
+            <p className="font-mono text-xs text-subtle">{item.period}</p>
+          </div>
+          <p className="mt-1 text-sm text-fg/90">{item.role}</p>
+          <p className="text-xs text-subtle">{item.location}</p>
+          <ul className="mt-4 space-y-2 text-sm leading-relaxed text-muted">
+            {item.points.map((p) => (
+              <li key={p} className="flex gap-3">
+                <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-subtle" aria-hidden="true" />
+                {p}
+              </li>
+            ))}
+          </ul>
+          <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Technologies">
+            {item.tech.map((t) => (
+              <li key={t} className="chip transition-colors hover:border-accent hover:text-fg">{t}</li>
+            ))}
+          </ul>
+        </div>
+      </TiltCard>
     </li>
   );
 }
@@ -32,33 +37,28 @@ function Entry({ item }: { item: ExperienceItem }) {
 function Group({ title, items }: { title: string; items: ExperienceItem[] }) {
   return (
     <div className="grid gap-6 lg:grid-cols-[12rem_1fr]">
-      <h3 className="reveal text-sm font-medium text-fg lg:pt-6">{title}</h3>
-      <ol className="space-y-4">
-        {items.map((i) => (
-          <Entry key={i.org} item={i} />
-        ))}
-      </ol>
+      <h3 className="reveal text-sm font-medium text-fg lg:pt-6" data-anim="left">{title}</h3>
+      <TimelineLine>
+        <ol className="space-y-5">
+          {items.map((it, n) => <Entry key={it.org} item={it} n={n} />)}
+        </ol>
+      </TimelineLine>
     </div>
   );
 }
 
 export default function Experience() {
   return (
-    <Section
-      id="experience"
-      eyebrow="Experience"
-      title="Research and industry internships"
-      intro="Two research internships and two software engineering internships, listed separately below."
-    >
+    <Section id="experience" eyebrow="Experience" title="Research and industry internships" intro="Two research internships and two software engineering internships, listed separately below.">
       <div className="space-y-14">
         <Group title="Research" items={RESEARCH} />
         <Group title="Industry" items={INDUSTRY} />
         <div className="grid gap-6 lg:grid-cols-[12rem_1fr]">
-          <h3 className="reveal text-sm font-medium text-fg">Leadership &amp; community</h3>
-          <ul className="reveal divide-y divide-line border-y border-line">
-            {COMMUNITY.map((c) => (
-              <li key={c.title} className="flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-                <div>
+          <h3 className="reveal text-sm font-medium text-fg" data-anim="left">Leadership &amp; community</h3>
+          <ul className="divide-y divide-line border-y border-line">
+            {COMMUNITY.map((c, n) => (
+              <li key={c.title} className="reveal group flex flex-col gap-1 py-4 transition-colors sm:flex-row sm:items-baseline sm:justify-between sm:gap-6" style={{ "--i": n } as React.CSSProperties}>
+                <div className="transition-transform duration-300 group-hover:translate-x-1">
                   <p className="text-sm font-medium text-fg">{c.title}</p>
                   <p className="text-sm text-muted">{c.detail}</p>
                 </div>
